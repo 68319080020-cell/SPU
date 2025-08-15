@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มหาวิทยาลัยศรีปทุม | Sripatum University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #450da5 50%, #ec4899 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #7c3aed;
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .header-utils {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .lang-switch {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-switch:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 0;
+            border-radius: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 30%, #ec4899 70%, #f97316 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Faculties Section */
+        .faculties {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h3 {
+            font-size: 2.5rem;
+            color: #7c3aed;
+            margin-bottom: 15px;
+        }
+
+        .faculties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .faculty-card {
+            background: white;
+            border-radius: 15px;
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #ec4899;
+            overflow: hidden;
+        }
+
+        .faculty-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .faculty-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(79, 70, 229, 0.8), rgba(236, 72, 153, 0.6));
+        }
+
+        .faculty-content {
+            padding: 25px;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .faculty-card h4 {
+            color: #7c3aed;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .faculty-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* News Section */
+        .news {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #4f46e5, #7c3aed, #ec4899);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-date {
+            color: #ec4899;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 1.1rem;
+            color: #7c3aed;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .news-excerpt {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            padding: 50px 0;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+            color: white;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .quick-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .quick-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .quick-item:hover .quick-icon {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            transform: scale(1.1);
+        }
+
+        .quick-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .quick-item p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f1419;
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #ec4899;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #ec4899;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .faculties-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon">SPU</div>
+                    <div class="logo-text">
+                        <h1>มหาวิทยาลัยศรีปทุม</h1>
+                        <p>Sripatum University</p>
+                    </div>
+                </div>
+                <div class="header-utils">
+                    <a href="#" class="lang-switch">EN | TH</a>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <ul class="nav-menu">
+                    <li><a href="#home">หน้าแรก</a></li>
+                    <li><a href="#about">เกี่ยวกับเรา</a></li>
+                    <li><a href="#faculties">คณะวิชา</a></li>
+                    <li><a href="#admissions">การรับสมัคร</a></li>
+                    <li><a href="#research">งานวิจัย</a></li>
+                    <li><a href="#student-life">ชีวิตนักศึกษา</a></li>
+                    <li><a href="#news">ข่าวสาร</a></li>
+                    <li><a href="#contact">ติดต่อเรา</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>สร้างอนาคตที่ยั่งยืน</h2>
+            <p>ด้วยการศึกษาที่มีคุณภาพ นวัตกรรม และการเรียนรู้ที่ไร้ขีดจำกัด</p>
+            <div class="cta-buttons">
+                <a href="#admissions" class="btn btn-primary">สมัครเรียน</a>
+                <a href="#about" class="btn btn-secondary">เรียนรู้เพิ่มเติม</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculties Section -->
+    <section class="faculties" id="faculties">
+        <div class="container">
+            <div class="section-title">
+                <h3>คณะวิชาของเรา</h3>
+                <p>เลือกเส้นทางการศึกษาที่เหมาะกับคุณ</p>
+            </div>
+            
+            <div class="faculties-grid">
+                <div class="faculty-card">
+                    <div class="faculty-image" style="background-image: url('https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=200&fit=crop&crop=center')"></div>
+                    <div class="faculty-content">
+                        <h4>คณะดิจิทัลมีเดีย</h4>
+                        <p>พัฒนาศักยภาพทางสร้างสรรค์ในยุคดิจิทัล สร้างเครือข่าย และพัฒนาธุรกิจสร้างสรรค์</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image" style="background-image: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&h=200&fit=crop&crop=center')"></div>
+                    <div class="faculty-content">
+                        <h4>คณะนิเทศศาสตร์</h4>
+                        <p>ศึกษาการสื่อสารมวลชน การประชาสัมพันธ์ และการสื่อสารสมัยใหม่</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image" style="background-image: url('img/aaaaa.png')"></div>
+                    <div class="faculty-content">
+                        <h4>คณะการสร้างเจ้าของธุรกิจ</h4>
+                        <p>เพื่อสร้างผู้ประกอบการและเจ้าของธุรกิจที่ประสบความสำเร็จ</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image" style="background-image: url('img/pl.jpg')"></div>
+                    <div class="faculty-content">
+                        <h4>วิทยาลัยการบินและคมนาคม</h4>
+                        <p>การศึกษาด้านการบินพลเรือน การจัดการสนามบิน และระบบการขนส่ง</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image" style="background-image: url('img/tura.png')"></div>
+                    <div class="faculty-content">
+                        <h4>คณะบริหารธุรกิจ</h4>
+                        <p>พัฒนาความรู้ด้านการบริหารจัดการและธุรกิจสมัยใหม่</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-image" style="background-image: url('img/it.jpg')"></div>
+                    <div class="faculty-content">
+                        <h4>คณะเทคโนโลยีสารสนเทศ</h4>
+                        <p>เรียนรู้เทคโนโลยีล้ำสมัย การพัฒนาซอฟต์แวร์ และระบบสารสนเทศ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="section-title">
+                <h3>ข่าวสารและกิจกรรม</h3>
+                <p>ติดตามความเคลื่อนไหวและกิจกรรมต่างๆ ของมหาวิทยาลัย</p>
+            </div>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <div>Workshop: BUILD YOUR WAY BY YOUR WEB</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">14 มีนาคม 2025</div>
+                        <h4 class="news-title">อบรมการพัฒนาเว็บไซต์เข้มข้น 2 วัน</h4>
+                        <p class="news-excerpt">เปลี่ยนคุณให้เป็น Developer ตัวจริงด้วยการเรียนรู้ HTML/CSS และ GitHub Pages</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <div>การรับสมัครนักศึกษาใหม่</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">1 มีนาคม 2025</div>
+                        <h4 class="news-title">เปิดรับสมัครนักศึกษาใหม่ ปีการศึกษา 2568</h4>
+                        <p class="news-excerpt">เปิดรับสมัครในทุกคณะวิชา พร้อมทุนการศึกษาและโครงการพิเศษ</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <div>SPU AI Initiative</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-date">20 กุมภาพันธ์ 2025</div>
+                        <h4 class="news-title">โครงการ SPU AI เพื่ออนาคตการศึกษา</h4>
+                        <p class="news-excerpt">พัฒนาการเรียนการสอนด้วยเทคโนโลยี AI และการเรียนรู้แบบ upskill-reskill</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="section-title">
+                <h3>บริการด่วน</h3>
+            </div>
+            
+            <div class="quick-grid">
+                <div class="quick-item">
+                    <div class="quick-icon">📚</div>
+                    <h4>ระบบการเรียนออนไลน์</h4>
+                    <p>เข้าสู่ระบบการเรียนและจัดการข้อมูลการศึกษา</p>
+                </div>
+                <div class="quick-item">
+                    <div class="quick-icon">🎓</div>
+                    <h4>ทุนการศึกษา</h4>
+                    <p>สมัครทุนการศึกษาและกองทุนสินเชื่อการศึกษา</p>
+                </div>
+                <div class="quick-item">
+                    <div class="quick-icon">📋</div>
+                    <h4>สมัครเรียน</h4>
+                    <p>สมัครเข้าศึกษาในระดับปริญญาตรี-โท-เอก</p>
+                </div>
+                <div class="quick-item">
+                    <div class="quick-icon">🏛️</div>
+                    <h4>SPU dspace</h4>
+                    <p>ฐานข้อมูลงานวิจัยและวิทยานิพนธ์</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>มหาวิทยาลัยศรีปทุม</h4>
+                    <p>61 พหลโยธิน 32 แขวงสนามเป้า<br>
+                    เขตจตุจักร กรุงเทพฯ 10900<br>
+                    โทร: 02-579-1111<br>
+                    อีเมล: info@spu.ac.th</p>
+                </div>
+                <div class="footer-section">
+                    <h4>คณะวิชา</h4>
+                    <p><a href="#">คณะดิจิทัลมีเดีย</a><br>
+                    <a href="#">คณะนิเทศศาสตร์</a><br>
+                    <a href="#">คณะบริหารธุรกิจ</a><br>
+                    <a href="#">คณะเทคโนโลยีสารสนเทศ</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>บริการ</h4>
+                    <p><a href="#">การรับสมัคร</a><br>
+                    <a href="#">ทุนการศึกษา</a><br>
+                    <a href="#">ระบบการเรียนออนไลน์</a><br>
+                    <a href="#">ห้องสมุดกลาง</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>ติดตามเรา</h4>
+                    <p>Facebook: SPU Official<br>
+                    Instagram: @spu_official<br>
+                    YouTube: Sripatum University<br>
+                    LINE: @spuofficial</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sripatum University. All rights reserved. | สงวนลิขสิทธิ์ มหาวิทยาลัยศรีปทุม</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.faculty-card, .news-card, .quick-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Simple header shrink on scroll
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.padding = '0.5rem 0';
+                header.style.transition = 'all 0.3s ease';
+            } else {
+                header.style.padding = '1rem 0';
+            }
+        });
+    </script>
+</body>
+</html>
